@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Fleet TUI Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--bg:#081015;--panel:#101a22;--text:#e7f2f0;--muted:#8ca1a8;--cyan:#36d7c4;--green:#8bd450;--gold:#e7b455;--red:#f36f6f}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 18% 0%,rgba(54,215,196,.14),transparent 30%),radial-gradient(circle at 82% 10%,rgba(231,180,85,.10),transparent 26%),linear-gradient(180deg,#071017 0%,#0a1118 58%,#070b10 100%);color:var(--text);font-size:14px}
+    .shell{width:min(1760px,calc(100vw - 32px));margin:0 auto;padding:24px 0 28px}
+    .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{min-width:38px;min-height:24px;padding:6px;border:1px solid rgba(190,180,158,.34);background:linear-gradient(135deg,rgba(148,144,137,.14),rgba(54,215,196,.04));display:grid;place-items:center;color:#949089;font-size:15px;font-weight:600;letter-spacing:0;border-radius:8px;box-shadow:none;transition:box-shadow .16s ease,border-color .16s ease,color .16s ease}.mark:hover{border-color:rgba(190,180,158,.58);color:#a8a198;box-shadow:0 0 0 1px rgba(190,180,158,.08),0 0 18px rgba(190,180,158,.22)}
+    h1{font-size:21px;line-height:25px;margin:0;font-weight:500}.subtitle{margin-top:3px;color:var(--muted);font-size:12px}
+    .metrics{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.tool-link{padding:0 6px;display:flex;align-items:center;justify-content:center;color:#c7d2d4;text-decoration:underline;text-decoration-color:rgba(199,210,212,.55);text-decoration-thickness:1px;text-underline-offset:4px;font-family:"Aptos Display","Segoe UI Variable Display","Trebuchet MS",Inter,ui-sans-serif,system-ui,sans-serif;font-size:18px;line-height:22px;font-weight:800;letter-spacing:0;background:transparent;border:0;box-shadow:none;transition:filter .15s ease,text-shadow .15s ease,color .15s ease,text-decoration-color .15s ease,transform .15s ease}.tool-link:hover{transform:translateY(-1px);color:#c88a67;text-decoration-color:#c88a67;text-shadow:0 0 10px rgba(200,138,103,.36),0 0 22px rgba(200,138,103,.16);filter:drop-shadow(0 0 4px rgba(200,138,103,.24))}.metric{min-width:104px;border:1px solid rgba(140,161,168,.2);background:rgba(16,26,34,.72);border-radius:8px;padding:8px 10px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:18px;line-height:22px;font-weight:720}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+    .host{border:1px solid rgba(140,161,168,.2);background:linear-gradient(180deg,rgba(16,26,34,.92),rgba(10,17,24,.92));border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.24)}
+    .host.online{border-color:rgba(54,215,196,.36)}.host.error{border-color:rgba(243,111,111,.42)}
+    .host-head{width:100%;padding:12px;border:0;border-bottom:1px solid rgba(140,161,168,.10);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;color:inherit;text-align:left;cursor:pointer}
+    .host-title{display:flex;gap:10px;align-items:center;min-width:0}.host h2{margin:0;font-size:16px;line-height:20px;font-weight:760;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:99px;background:var(--muted)}.online .dot{background:var(--green);box-shadow:0 0 12px rgba(139,212,80,.8)}.error .dot{background:var(--red);box-shadow:0 0 12px rgba(243,111,111,.65)}
+    .host-meta{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid rgba(140,161,168,.18);background:rgba(8,16,21,.7);border-radius:999px;padding:3px 7px;color:var(--muted);font-size:11px}
+    .chevron{width:30px;height:30px;border:1px solid rgba(54,215,196,.24);border-radius:8px;display:grid;place-items:center;color:var(--cyan);background:rgba(8,16,21,.56);transition:transform .15s ease,border-color .15s ease}.chevron:before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}.collapsed .chevron{transform:rotate(-90deg);border-color:rgba(140,161,168,.18);color:var(--muted)}
+    .body{padding:10px;display:flex;flex-direction:column;gap:10px}.collapsed .body{display:none}.docker{border:1px solid rgba(140,161,168,.14);background:rgba(8,16,21,.34);border-radius:8px;padding:9px;}.docker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;color:#c5d7d8;font-size:12px}.docker-name{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.port{color:var(--muted);font-variant-numeric:tabular-nums}
+    .sessions{display:grid;grid-template-columns:1fr;gap:8px}
+    .session{position:relative;display:flex;align-items:center;min-height:58px;padding:8px 9px;border-radius:8px;text-decoration:none;color:var(--text);border:1px solid rgba(54,215,196,.23);background:linear-gradient(145deg,rgba(54,215,196,.13),rgba(12,23,31,.98) 48%,rgba(231,180,85,.06));overflow:hidden;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+    .session:before{content:"";position:absolute;inset:0;border-top:1px solid rgba(255,255,255,.12);pointer-events:none}.session:hover{transform:translateY(-2px);border-color:rgba(54,215,196,.78);background:linear-gradient(145deg,rgba(54,215,196,.20),rgba(12,23,31,.98) 50%,rgba(231,180,85,.10))}
+    .session-text{position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;font-family:"SFMono-Regular","Cascadia Code","JetBrains Mono","Roboto Mono",ui-monospace,monospace;font-size:11px;line-height:16px;font-weight:650;letter-spacing:0;color:#bedbd6;text-shadow:0 0 8px rgba(54,215,196,.18);overflow-wrap:anywhere}
+    .empty{border:1px dashed rgba(140,161,168,.18);border-radius:6px;display:block;color:#64767d;font-size:11px;line-height:16px;text-align:center;background:rgba(8,16,21,.34);padding:4px 7px}
+    .scan{height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.58;animation:scan 2.8s ease-in-out infinite}@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    @media (max-width:1320px){.grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}@media (max-width:820px){.shell{width:min(100vw - 20px,760px);padding-top:16px}.top{align-items:flex-start;flex-direction:column}.metrics{justify-content:flex-start}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="top">
+      <div class="brand"><div class="mark">siisyslab</div><div><h1>Agent Fleet TUI Dashboard</h1><div class="subtitle">Live agent sessions across compute nodes</div></div></div>
+      <div class="metrics"><a class="tool-link" href="/opik/" target="_blank" rel="noopener">goto OPIK</a><div class="metric"><span>Machines</span><strong id="m-hosts">-</strong></div><div class="metric"><span>Sessions</span><strong id="m-sessions">-</strong></div><div class="metric"><span>Refresh</span><strong id="m-time">--:--:--</strong></div></div>
+    </section>
+    <section id="content" class="grid"></section>
+  </main>
+  <script>
+    const sources=["/status/cpu-nat-093.json","/status/cpu-nat-094.json","/status/cpu-nat-121.json","/status/cpu-nat-131.json","/status/cpu-nat-184.json"];
+    async function loadSource(url){try{const r=await fetch(`${url}?ts=${Date.now()}`,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return await r.json()}catch(e){return {error:String(e),source:url,containers:[]}}}
+    function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+    function shortHost(name){return String(name||"").replace("cpu-nat-","")}
+    function renderSession(host,container,session){const href=`/go/${encodeURIComponent(host)}/${encodeURIComponent(container)}/${encodeURIComponent(session)}`;return `<a class="session" title="${esc(session)}" href="${href}" target="_blank"><span class="session-text">${esc(session)}</span></a>`}
+    const collapsed=new Map();
+    const manuallyToggled=new Set();
+    function toggleHost(name){manuallyToggled.add(name);collapsed.set(name,!collapsed.get(name));refresh()}
+    function renderHost(data){const name=data.host_name||data.host_ip||data.source;const containers=data.containers||[];const total=containers.reduce((n,c)=>n+(c.sessions||[]).length,0);const state=data.error?"error":"online";const status=data.error?"offline":"online";if(!manuallyToggled.has(name))collapsed.set(name,total===0);const closed=collapsed.get(name);let body;if(data.error){body=`<div class="empty">status unavailable</div>`}else{body=containers.map(c=>{const list=c.sessions||[];const cards=list.length?list.map(s=>renderSession(name,c.name,s)).join(""):`<div class="empty">No active sessions</div>`;return `<div class="docker"><div class="docker-head"><span class="docker-name">${esc(c.name)}</span><span class="port">:${esc(c.port||"")}</span></div><div class="sessions">${cards}</div></div>`}).join("")}return `<article class="host ${state} ${closed?"collapsed":""}"><div class="scan"></div><button class="host-head" type="button" onclick="toggleHost('${esc(name)}')"><div class="host-title"><h2>${esc(name)}</h2><span class="status"><span class="dot"></span>${status}</span></div><span class="chevron" aria-hidden="true"></span><div class="host-meta"><span class="pill">node ${esc(shortHost(name))}</span><span class="pill">${total} sessions</span><span class="pill">${containers.length} containers</span></div></button><div class="body">${body}</div></article>`}
+    async function refresh(){const items=await Promise.all(sources.map(loadSource));const total=items.reduce((n,h)=>n+(h.containers||[]).reduce((m,c)=>m+(c.sessions||[]).length,0),0);document.getElementById("m-hosts").textContent=items.length;document.getElementById("m-sessions").textContent=total;document.getElementById("m-time").textContent=new Date().toLocaleTimeString();document.getElementById("content").innerHTML=items.map(renderHost).join("")}
+    refresh();setInterval(refresh,5000);
+  </script>
+</body>
+</html>

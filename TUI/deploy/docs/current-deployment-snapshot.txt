@@ -1,0 +1,274 @@
+image=docker-qb.sii.edu.cn/inspire-studio/nginx:latest\nnetwork=host\nrestart=unless-stopped\nmounts=[{"Type":"bind","Source":"/home/siisyslab/zellij-gateway/nginx.conf","Destination":"/etc/nginx/nginx.conf","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/siisyslab/.config/zellij/certs","Destination":"/certs","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+---status---
+===cpu-nat-093===
+{
+  "updated_at": "2026-05-22T16:12:19+08:00",
+  "host_name": "cpu-nat-093",
+  "host_ip": "10.254.68.8",
+  "containers": [
+{
+    "name": "host",
+    "port": 18180,
+    "sessions": [
+        "brave-rhinoceros",
+        "openclaw-tui"
+    ],
+    "token_type": "readonly"
+}
+,
+{
+    "name": "openclaw-1",
+    "port": 18082,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-2",
+    "port": 18083,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-3",
+    "port": 18084,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-4",
+    "port": 18085,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-5",
+    "port": 18086,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-6",
+    "port": 18087,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-7",
+    "port": 18088,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-8",
+    "port": 18089,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-9",
+    "port": 18090,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-10",
+    "port": 18091,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-11",
+    "port": 18092,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-12",
+    "port": 18093,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-13",
+    "port": 18094,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-14",
+    "port": 18095,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-15",
+    "port": 18096,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-16",
+    "port": 18097,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-17",
+    "port": 18098,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-18",
+    "port": 18099,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-19",
+    "port": 18100,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "openclaw-20",
+    "port": 18101,
+    "sessions": [],
+    "token_type": "normal"
+}
+
+  ]
+}
+
+===cpu-nat-094===
+{
+  "updated_at": "2026-05-22T16:12:22+08:00",
+  "host_name": "cpu-nat-094",
+  "host_ip": "10.254.68.9",
+  "containers": [
+{
+    "name": "terminal-bench-docker-1",
+    "port": 18082,
+    "sessions": [],
+    "token_type": "normal"
+}
+,
+{
+    "name": "terminal-bench-docker-2",
+    "port": 18083,
+    "sessions": [],
+    "token_type": "normal"
+}
+
+  ]
+}
+
+===cpu-nat-121===
+{
+  "updated_at": "2026-05-22T16:12:24+08:00",
+  "host_name": "cpu-nat-121",
+  "host_ip": "10.254.64.21",
+  "containers": [
+{
+    "name": "harbor-docker-1",
+    "port": 18082,
+    "sessions": [
+        "hanyu-opencode-harbor-seta-minimax2.7-20260522-110115"
+    ],
+    "token_type": "normal"
+}
+,
+{
+    "name": "harbor-docker-2",
+    "port": 18083,
+    "sessions": [
+        "hanyu-opencode-harbor-seta-minimax2.7-20260522-151637"
+    ],
+    "token_type": "normal"
+}
+
+  ]
+}
+
+===cpu-nat-131===
+{
+  "updated_at": "2026-05-22T16:12:24+08:00",
+  "host_name": "cpu-nat-131",
+  "host_ip": "10.254.64.34",
+  "containers": [
+{
+    "name": "harbor-docker-1",
+    "port": 18082,
+    "sessions": [
+        "hanyu-claude-harbor-seta-minimax2.7-20260522-110620"
+    ],
+    "token_type": "normal"
+}
+,
+{
+    "name": "harbor-docker-2",
+    "port": 18083,
+    "sessions": [
+        "hanyu-claude-harbor-seta-minimax2.7-20260522-151637"
+    ],
+    "token_type": "normal"
+}
+
+  ]
+}
+
+===cpu-nat-184===
+{
+  "updated_at": "2026-05-22T16:12:23+08:00",
+  "host_name": "cpu-nat-184",
+  "host_ip": "10.254.66.11",
+  "containers": [
+{
+    "name": "harbor-docker-1",
+    "port": 18082,
+    "sessions": [
+        "hanyu-claude-harbor-smith-minimax2.7-20260518-062948"
+    ],
+    "token_type": "normal"
+}
+,
+{
+    "name": "harbor-docker-2",
+    "port": 18083,
+    "sessions": [
+        "hanyu-opencode-harbor-sweverify-minimax2.7-20260519-170500"
+    ],
+    "token_type": "normal"
+}
+,
+{
+    "name": "harbor-docker-3",
+    "port": 18084,
+    "sessions": [
+        "hanyu-opencode-harbor-smith-minimax2.7-20260519-170500"
+    ],
+    "token_type": "normal"
+}
+
+  ]
+}
+
