@@ -6,8 +6,7 @@ Dashboard and gateway deployment assets.
 TUI/
 ├── deploy/
 │   ├── deploy-agent.sh
-│   ├── deploy-gateway.sh
-│   └── docs/
+│   └── deploy-gateway.sh
 ├── Dashboard/
 │   └── index.html
 └── Nginx/
