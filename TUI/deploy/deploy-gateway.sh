@@ -1,6 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+tui_dir="$(cd "$script_dir/.." && pwd)"
+repo_root="$(cd "$tui_dir/.." && pwd)"
+
+# Load shared site configuration (committed template; see config.env), then
+# private overrides/secrets (config.local.env, git-ignored) which override it.
+# Caller-provided env wins over both files: snapshot it, re-apply after sourcing.
+__caller_env="$(export -p)"
+if [ -f "$repo_root/config.env" ]; then
+  set -a
+  # shellcheck source=/dev/null
+  . "$repo_root/config.env"
+  set +a
+fi
+if [ -f "$repo_root/config.local.env" ]; then
+  set -a
+  # shellcheck source=/dev/null
+  . "$repo_root/config.local.env"
+  set +a
+fi
+eval "$__caller_env"
+unset __caller_env
+
 gateway_host="${1:-gateway-host}"
 gateway_user="${GATEWAY_SSH_USER:-ubuntu}"
 gateway_home="${GATEWAY_HOME:-/home/$gateway_user}"
@@ -9,8 +32,6 @@ nginx_image="${NGINX_IMAGE:-nginx:latest}"
 public_port="${PUBLIC_PORT:-8082}"
 
 stamp="$(date +%Y%m%d-%H%M%S)"
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-tui_dir="$(cd "$script_dir/.." && pwd)"
 nginx_conf="${NGINX_CONF:-$tui_dir/Nginx/config/nginx.conf}"
 dashboard_index="${DASHBOARD_INDEX:-$tui_dir/Dashboard/index.html}"
 dashboard_config="${DASHBOARD_CONFIG:-$tui_dir/Dashboard/dashboard-config.example.json}"
