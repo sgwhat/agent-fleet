@@ -21,9 +21,10 @@ Deployment scripts for the dashboard gateway and per-machine zellij discovery se
 
 - `../Nginx/config/nginx.conf`
 - `../Dashboard/index.html`
+- `../Dashboard/dashboard-config.example.json` as `dashboard-config.json`
 
 You can override these paths with:
 
 ```bash
-NGINX_CONF=/path/to/nginx.conf DASHBOARD_INDEX=/path/to/index.html ./deploy-gateway.sh cpu-nat-220
+NGINX_CONF=/path/to/nginx.conf DASHBOARD_INDEX=/path/to/index.html DASHBOARD_CONFIG=/path/to/dashboard-config.json ./deploy-gateway.sh cpu-nat-220
 ```

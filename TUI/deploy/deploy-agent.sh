@@ -9,7 +9,9 @@ fi
 
 host="$1"
 script="$2"
-remote_dir="${REMOTE_DIR:-/home/siisyslab/zellij-web-show}"
+gateway_user="${GATEWAY_SSH_USER:-ubuntu}"
+gateway_home="${GATEWAY_HOME:-/home/$gateway_user}"
+remote_dir="${REMOTE_DIR:-$gateway_home/zellij-web-show}"
 
 if [[ ! -f "$script" ]]; then
   echo "script not found: $script" >&2
@@ -17,8 +19,8 @@ if [[ ! -f "$script" ]]; then
 fi
 
 stamp="$(date +%Y%m%d-%H%M%S)"
-scp "$script" "siisyslab@${host}:/tmp/zellij_web_show.sh"
-ssh -o BatchMode=yes "siisyslab@${host}" "
+scp "$script" "${gateway_user}@${host}:/tmp/zellij_web_show.sh"
+ssh -o BatchMode=yes "${gateway_user}@${host}" "
   set -e
   mkdir -p '$remote_dir' || sudo -n mkdir -p '$remote_dir'
   if [ -f '$remote_dir/zellij_web_show.sh' ]; then

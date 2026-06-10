@@ -1,0 +1,8 @@
+{
+  "statusSources": [
+    {
+      "name": "host-1",
+      "url": "/status/host-1.json"
+    }
+  ]
+}

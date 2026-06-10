@@ -8,6 +8,7 @@ TUI/
 │   ├── deploy-agent.sh
 │   └── deploy-gateway.sh
 ├── Dashboard/
+│   ├── dashboard-config.example.json
 │   └── index.html
 └── Nginx/
     ├── config/nginx.conf
@@ -15,6 +16,8 @@ TUI/
 ```
 
 There are no duplicate `deploy/gateway` or `deploy/agents` copies. The deploy scripts read from `Dashboard/` and `Nginx/` directly.
+
+`Dashboard/dashboard-config.example.json` is the public placeholder status-source config. Deploy private host mappings by passing `DASHBOARD_CONFIG=/path/to/dashboard-config.json` to `deploy/deploy-gateway.sh`.
 
 `Nginx/scripts/zellij_web_show.cpu-nat-*.sh` is the single agent-side zellij discovery script used for all `cpu-nat-*` machines. The `*` is part of the filename, so quote the path if your shell or tooling treats it as a glob.
 
