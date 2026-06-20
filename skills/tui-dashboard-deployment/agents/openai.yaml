@@ -1,0 +1,4 @@
+interface:
+  display_name: "TUI Dashboard Deployment"
+  short_description: "Deploy fleet dashboard assets"
+  default_prompt: "Use $tui-dashboard-deployment to deploy the dashboard gateway."
