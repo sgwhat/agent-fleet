@@ -1,28 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo_root="$(cd "$script_dir/../.." && pwd)"
-
-# Load shared site configuration (committed template; see config.env), then
-# private overrides/secrets (config.local.env, git-ignored) which override it.
-# Caller-provided env wins over both files: snapshot it, re-apply after sourcing.
-__caller_env="$(export -p)"
-if [ -f "$repo_root/config.env" ]; then
-  set -a
-  # shellcheck source=/dev/null
-  . "$repo_root/config.env"
-  set +a
-fi
-if [ -f "$repo_root/config.local.env" ]; then
-  set -a
-  # shellcheck source=/dev/null
-  . "$repo_root/config.local.env"
-  set +a
-fi
-eval "$__caller_env"
-unset __caller_env
-
 if [[ $# -lt 2 ]]; then
   echo "usage: $0 <host> <script-file>" >&2
   echo "example: $0 host-1 '../Nginx/scripts/zellij_web_show.host-1.sh'" >&2

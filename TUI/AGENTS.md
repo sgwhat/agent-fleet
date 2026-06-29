@@ -1,9 +1,8 @@
 # AGENTS.md — TUI/
 
 Operator-facing deployment assets: the dashboard + Nginx gateway and the
-per-machine zellij discovery script. Repo-wide config rules:
-[root AGENTS.md](../AGENTS.md) — the relevant `config.env` variables are
-`NGINX_IMAGE`, `GATEWAY_SSH_USER`, and `GATEWAY_HOME`.
+per-machine zellij discovery script. Deploy-time overrides are passed through
+the caller environment; TUI deploy scripts do not read repo-root `config.env`.
 
 ## Deploy
 

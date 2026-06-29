@@ -40,6 +40,13 @@ class DashboardConfigTest(unittest.TestCase):
         nginx_conf = (TUI_DIR / "Nginx" / "config" / "nginx.conf").read_text()
         self.assertIn("location = /dashboard-config.json", nginx_conf)
 
+    def test_deploy_scripts_do_not_read_repo_config_files(self):
+        for script in ("deploy-gateway.sh", "deploy-agent.sh"):
+            with self.subTest(script=script):
+                text = (TUI_DIR / "deploy" / script).read_text()
+                self.assertNotIn("config.env", text)
+                self.assertNotIn("config.local.env", text)
+
 
 if __name__ == "__main__":
     unittest.main()

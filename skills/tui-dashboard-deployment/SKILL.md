@@ -54,9 +54,9 @@ DASHBOARD_CONFIG=/path/to/dashboard-config.json \
   example config files.
 - Do not expand the literal `zellij_web_show.cpu-nat-*.sh` filename in shell
   commands.
-- For repository-wide config, respect root `config.env` and private
-  `config.local.env`; relevant variables include `NGINX_IMAGE`,
-  `GATEWAY_SSH_USER`, and `GATEWAY_HOME`.
+- TUI deploy scripts do not read root `config.env` or `config.local.env`.
+  Pass deploy overrides such as `NGINX_IMAGE`, `GATEWAY_SSH_USER`, and
+  `GATEWAY_HOME` in the caller environment.
 
 ## Debugging
 
